@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hagukumi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hagukumicaretier.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hagukumi")
+  (:iri-base "https://itonami.cloud/ns/hagukumi-care-tier#")
+
+  (class :hagukumi-care-tier/CareSessionAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:hagukumi-care-tier/DomainGovernedArtifact])
+    (:primary-key :hagukumi-care-tier/attestationId)
+    (:required [:hagukumi-care-tier/attestationId :hagukumi-care-tier/sessionTimestamp :hagukumi-care-tier/envelopeCipher :hagukumi-care-tier/recordingProhibited :hagukumi-care-tier/telepresenceActive :hagukumi-care-tier/attestingActorDid :hagukumi-care-tier/reviewId])
+    (:invariant "All content fields MUST be XChaCha20 envelope encrypted; plaintext content fields are schema-forbidden; recordingProhibited MUST always be t")
+    (:meaning "Privacy-enforced attestation record"))
+
+  (class :hagukumi-care-tier/CaregiverAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:hagukumi-care-tier/DomainGovernedArtifact])
+    (:primary-key :hagukumi-care-tier/caregiverAttestationId)
+    (:required [:hagukumi-care-tier/caregiverAttestationId :hagukumi-care-tier/caregiverDid :hagukumi-care-tier/careTierLevel :hagukumi-care-tier/programScope :hagukumi-care-tier/attestationTimestamp :hagukumi-care-tier/activeStatus])
+    (:invariant "careTierLevel MUST equal 4 (Liberation Ladder L4 Care Tier); programScope MUST exclude medical procedures, hospice palliative, behavioral ps")
+    (:meaning "Caregiver credential binding"))
+
+  (class :hagukumi-care-tier/ConsentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hagukumi-care-tier/DomainGovernedArtifact])
+    (:primary-key :hagukumi-care-tier/consentId)
+    (:required [:hagukumi-care-tier/consentId :hagukumi-care-tier/subjectDid :hagukumi-care-tier/consentTimestamp :hagukumi-care-tier/revokedTimestamp :hagukumi-care-tier/scopeCategories :hagukumi-care-tier/envelopeRequired])
+    (:invariant "envelopeRequired MUST be true for any scope category involving sensitive observations; revokedTimestamp MUST be null or after consentTimesta")
+    (:meaning "Privacy consent governance"))
+
+  (class :hagukumi-care-tier/SilenCareReview
+    (:extends [:kotoba/Resource])
+    (:implements [:hagukumi-care-tier/DomainGovernedArtifact])
+    (:primary-key :hagukumi-care-tier/reviewId)
+    (:required [:hagukumi-care-tier/reviewId :hagukumi-care-tier/reviewTimestamp :hagukumi-care-tier/reviewerDid :hagukumi-care-tier/qualityScore :hagukumi-care-tier/complianceFlag :hagukumi-care-tier/reviewNotes])
+    (:invariant "complianceFlag MUST be true if and only if qualityScore >= 0.8 AND the reviewed session has recordingProhibited = true.")
+    (:meaning "Silent observation quality gate"))
+
+  (class :hagukumi-care-tier/CareProgram
+    (:extends [:kotoba/Resource])
+    (:implements [:hagukumi-care-tier/DomainGovernedArtifact])
+    (:primary-key :hagukumi-care-tier/programId)
+    (:required [:hagukumi-care-tier/programId :hagukumi-care-tier/programName :hagukumi-care-tier/stateMachinePath :hagukumi-care-tier/maturityLevel :hagukumi-care-tier/activeStatus :hagukumi-care-tier/lastModified :hagukumi-care-tier/attestationId :hagukumi-care-tier/recipientId])
+    (:invariant "consentOnFile MUST be true before activeStatus can be set to true; careCategory MUST be one of: childcare, eldercare, chronic, meal, respite")
+    (:meaning "Care service enrollment registry"))
+
+  (class :hagukumi-care-tier/CareRecipient
+    (:extends [:kotoba/Resource])
+    (:implements [:hagukumi-care-tier/DomainGovernedArtifact])
+    (:primary-key :hagukumi-care-tier/recipientId)
+    (:required [:hagukumi-care-tier/recipientId :hagukumi-care-tier/recipientDid :hagukumi-care-tier/careCategory :hagukumi-care-tier/enrollmentTimestamp :hagukumi-care-tier/activeStatus :hagukumi-care-tier/consentOnFile :hagukumi-care-tier/caregiverAttestationId :hagukumi-care-tier/consentId])
+    (:invariant "stateMachinePath MUST resolve to a valid .cljk file; maturityLevel MUST be >= 0; activeStatus MUST be false if maturityLevel < 1 (R0 scaffol")
+    (:meaning "Care program cell definition"))
+
+  (relation :hagukumi-care-tier/attestsToSession
+    (:from :hagukumi-care-tier/CareSessionAttestation)
+    (:to :hagukumi-care-tier/CareProgram)
+    (:foreign-key :hagukumi-care-tier/attestationId))
+
+  (relation :hagukumi-care-tier/caregiverAssignedTo
+    (:from :hagukumi-care-tier/CaregiverAttestation)
+    (:to :hagukumi-care-tier/CareRecipient)
+    (:foreign-key :hagukumi-care-tier/caregiverAttestationId))
+
+  (relation :hagukumi-care-tier/governsConsent
+    (:from :hagukumi-care-tier/ConsentRecord)
+    (:to :hagukumi-care-tier/CareRecipient)
+    (:foreign-key :hagukumi-care-tier/consentId))
+
+  (relation :hagukumi-care-tier/reviewsSession
+    (:from :hagukumi-care-tier/SilenCareReview)
+    (:to :hagukumi-care-tier/CareSessionAttestation)
+    (:foreign-key :hagukumi-care-tier/reviewId))
+
+  (relation :hagukumi-care-tier/enrolledInProgram
+    (:from :hagukumi-care-tier/CareRecipient)
+    (:to :hagukumi-care-tier/CareProgram)
+    (:foreign-key :hagukumi-care-tier/recipientId))
+
+  (action :hagukumi-care-tier/issue-care-session-attestation
+    (:target :hagukumi-care-tier/CareSessionAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new XChaCha20-envelope-encrypted care session attestation record, enforcing plaintext prohibition and G2 recording ban."))
+
+  (action :hagukumi-care-tier/register-caregiver-attestation
+    (:target :hagukumi-care-tier/CaregiverAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new caregiver credential binding identity to care tier L4 and program scope."))
+
+  (action :hagukumi-care-tier/grant-consent-record
+    (:target :hagukumi-care-tier/ConsentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new privacy consent record for a care recipient, mandating envelope encryption for sensitive observation scopes."))
+
+  (action :hagukumi-care-tier/conduct-silen-care-review
+    (:target :hagukumi-care-tier/SilenCareReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a quality review of a care session under silent observation protocols with compliance verification."))
+
+  (action :hagukumi-care-tier/enroll-care-recipient
+    (:target :hagukumi-care-tier/CareRecipient)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enroll a new individual into a care program, validating consent record existence and age eligibility (2+)."))
+
+  (action :hagukumi-care-tier/activate-care-program
+    (:target :hagukumi-care-tier/CareProgram)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set a care program cell to active status, requiring state machine validation and maturity gate check."))
+
+)
