@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hagukumi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHagukumi",
+  "ontologySha256": "4c247fc7b66e33a282d5ce60caf49e705f893d89ad692622edafa5981beb4706",
+  "ontologyMetadataSha256": "c50ddca7d1ae24c54b55ef2c9c19378491efbe5427d166628fd0057e1c0ec03e",
+  "sdkTreeSha256": "13b3dcebcac54a3c2517b457715fef571ea8025bc5001df2b6d93f40389a3bba",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7c5322283fb2c3c84702053c9b657875002d09d3199feca72397b155a6a14b90"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "41dc5b059cdbee9e622c779710d56258b4432239346d0e3fcdbb7f423d77c946"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f9702d211eafeca45ee886e713dd97e31073d9e1aac02084a4d8b96bd8e6b8c1"
+    },
+    {
+      "path": "sdk/ontology/actions/activateCareProgram.ts",
+      "sha256": "10be1937ae99f60262c33033d4c2821c3f48b6addeef3e4d32d76e4fe415acda"
+    },
+    {
+      "path": "sdk/ontology/actions/conductSilenCareReview.ts",
+      "sha256": "fd9e1fc778e94f86cba38ecf858a5dcfdb169faa37aa201cbaa54e03e471ada3"
+    },
+    {
+      "path": "sdk/ontology/actions/enrollCareRecipient.ts",
+      "sha256": "9aa124052a4252867849f032255ad009d8ee73d6142e31812fb61e11608230a8"
+    },
+    {
+      "path": "sdk/ontology/actions/grantConsentRecord.ts",
+      "sha256": "f77cfea773b1ff6165917264fd86bfabd5abe0df95aa4d4e408831580dbef6a4"
+    },
+    {
+      "path": "sdk/ontology/actions/issueCareSessionAttestation.ts",
+      "sha256": "f6e4f5dfb41a3da3b1ba8e1217196e3d8557e8466abb3fe79d6c6ba70d83d798"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCaregiverAttestation.ts",
+      "sha256": "bc77b579234593e86978d4aaf7f24f4a35fe220a473eca705232eb55b41e3ec5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8c2cede3f81c3fa66e9132764bbc3a51a99671269299ec2f3d70e29970455059"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a37507366662e6394a2b58df28d462588bda62a8d4404c845e8ee2fe67505bf6"
+    },
+    {
+      "path": "sdk/ontology/objects/CareProgram.ts",
+      "sha256": "12396eda966c5aca0e23e53d816db843a41c68bad4ad51a67d958b654251bb91"
+    },
+    {
+      "path": "sdk/ontology/objects/CareRecipient.ts",
+      "sha256": "6aaa0dc2a563fbce620dc2a9eda699fdd6144af19d4d428dccb58c19aca4d750"
+    },
+    {
+      "path": "sdk/ontology/objects/CareSessionAttestation.ts",
+      "sha256": "555064a5e6c96ce2a7752e9463b19a6c3f62c701af89ccc6dbfac86a88128ad2"
+    },
+    {
+      "path": "sdk/ontology/objects/CaregiverAttestation.ts",
+      "sha256": "8678d8d008d1b9a3e3a85caa2572d34b775c59a8c5c7bdc914604e3c62cd7a93"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsentRecord.ts",
+      "sha256": "d07b4342e3d52f8741620535210d66e457f323e9074a0d41d9dcde2d9215fb5c"
+    },
+    {
+      "path": "sdk/ontology/objects/SilenCareReview.ts",
+      "sha256": "d102b1cf72804e32eb28e62e3f77eee9a6e066c026a73e4bd81ba87704dbf39d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
