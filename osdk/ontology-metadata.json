@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-care-program": {
       "apiName": "activate-care-program",
-      "description": "Set a care program cell to active status, requiring state machine validation and maturity gate check.",
+      "description": "Activate a care program, setting isActive to true and recording the activation timestamp.",
       "displayName": "Activate Care Program",
       "operations": [
         {
@@ -11,22 +11,31 @@
         }
       ],
       "parameters": {
-        "activeStatus": {
+        "activationTimestamp": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ActiveStatus",
+          "displayName": "ActivationTimestamp",
           "required": false,
           "typeClasses": []
         },
-        "attestationId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestationId",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "careModality": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CareModality",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -45,6 +54,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "enrollmentCapacity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EnrollmentCapacity",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -109,22 +127,22 @@
             }
           }
         },
-        "lastModified": {
+        "isActive": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastModified",
-          "required": false,
+          "displayName": "IsActive",
+          "required": true,
           "typeClasses": []
         },
-        "maturityLevel": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MaturityLevel",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "programId": {
@@ -145,22 +163,13 @@
           "required": true,
           "typeClasses": []
         },
-        "recipientId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecipientId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "stateMachinePath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StateMachinePath",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -187,7 +196,7 @@
     },
     "conduct-silen-care-review": {
       "apiName": "conduct-silen-care-review",
-      "description": "Record a quality review of a care session under silent observation protocols with compliance verification.",
+      "description": "Conduct a privacy-preserving review of a care session, producing a compliance score and digest.",
       "displayName": "Conduct Silent Care Review",
       "operations": [
         {
@@ -196,13 +205,31 @@
         }
       ],
       "parameters": {
-        "complianceFlag": {
+        "attestationId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ComplianceFlag",
+          "displayName": "AttestationId",
           "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "complianceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ComplianceScore",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -285,13 +312,40 @@
             }
           }
         },
-        "qualityScore": {
+        "isCompliant": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "QualityScore",
-          "required": true,
+          "displayName": "IsCompliant",
+          "required": false,
+          "typeClasses": []
+        },
+        "notesDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NotesDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "reviewId": {
@@ -303,15 +357,6 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewNotes": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReviewNotes",
-          "required": false,
-          "typeClasses": []
-        },
         "reviewTimestamp": {
           "dataType": {
             "type": "timestamp"
@@ -321,12 +366,12 @@
           "required": true,
           "typeClasses": []
         },
-        "reviewerDid": {
+        "reviewerName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewerDid",
+          "displayName": "ReviewerName",
           "required": true,
           "typeClasses": []
         },
@@ -354,7 +399,7 @@
     },
     "enroll-care-recipient": {
       "apiName": "enroll-care-recipient",
-      "description": "Enroll a new individual into a care program, validating consent record existence and age eligibility (2+).",
+      "description": "Enroll a new individual into the care system, validating age band and initiating consent collection.",
       "displayName": "Enroll Care Recipient",
       "operations": [
         {
@@ -363,39 +408,21 @@
         }
       ],
       "parameters": {
-        "activeStatus": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ActiveStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "careCategory": {
+        "ageBand": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CareCategory",
+          "displayName": "AgeBand",
           "required": true,
           "typeClasses": []
         },
-        "caregiverAttestationId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CaregiverAttestationId",
-          "required": false,
-          "typeClasses": []
-        },
-        "consentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ConsentId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -414,6 +441,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -497,13 +533,31 @@
             }
           }
         },
-        "recipientDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecipientDid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "privacyEnvelopeRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "PrivacyEnvelopeRequired",
+          "required": false,
+          "typeClasses": []
+        },
+        "programId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProgramId",
+          "required": false,
           "typeClasses": []
         },
         "recipientId": {
@@ -513,6 +567,15 @@
           "description": "",
           "displayName": "RecipientId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -539,7 +602,7 @@
     },
     "grant-consent-record": {
       "apiName": "grant-consent-record",
-      "description": "Create a new privacy consent record for a care recipient, mandating envelope encryption for sensitive observation scopes.",
+      "description": "Create and grant a consent record for a care recipient, enforcing scope and expiry parameters.",
       "displayName": "Grant Consent Record",
       "operations": [
         {
@@ -548,6 +611,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "consentId": {
           "dataType": {
             "type": "string"
@@ -557,12 +629,12 @@
           "required": true,
           "typeClasses": []
         },
-        "consentTimestamp": {
+        "consentScope": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConsentTimestamp",
+          "displayName": "ConsentScope",
           "required": true,
           "typeClasses": []
         },
@@ -582,15 +654,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "envelopeRequired": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EnvelopeRequired",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -619,6 +682,15 @@
               }
             }
           }
+        },
+        "expiryTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpiryTimestamp",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -655,31 +727,49 @@
             }
           }
         },
-        "revokedTimestamp": {
+        "grantedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RevokedTimestamp",
+          "displayName": "GrantedTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "scopeCategories": {
+        "isRevocable": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ScopeCategories",
+          "displayName": "IsRevocable",
           "required": false,
           "typeClasses": []
         },
-        "subjectDid": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubjectDid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recipientId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecipientId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -706,7 +796,7 @@
     },
     "issue-care-session-attestation": {
       "apiName": "issue-care-session-attestation",
-      "description": "Create a new XChaCha20-envelope-encrypted care session attestation record, enforcing plaintext prohibition and G2 recording ban.",
+      "description": "Issue an encrypted attestation for a completed care session, computing the SHA-256 validation digest.",
       "displayName": "Issue Care Session Attestation",
       "operations": [
         {
@@ -724,12 +814,21 @@
           "required": true,
           "typeClasses": []
         },
-        "attestingActorDid": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestingActorDid",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "caregiverAttestationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CaregiverAttestationId",
           "required": false,
           "typeClasses": []
         },
@@ -742,6 +841,15 @@
           "required": true,
           "typeClasses": []
         },
+        "durationMinutes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DurationMinutes",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -751,12 +859,12 @@
           "required": true,
           "typeClasses": []
         },
-        "envelopeCipher": {
+        "envelopeEncrypted": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "EnvelopeCipher",
+          "displayName": "EnvelopeEncrypted",
           "required": true,
           "typeClasses": []
         },
@@ -822,21 +930,21 @@
             }
           }
         },
-        "recordingProhibited": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "RecordingProhibited",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -847,15 +955,6 @@
           "description": "",
           "displayName": "SessionTimestamp",
           "required": true,
-          "typeClasses": []
-        },
-        "telepresenceActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "TelepresenceActive",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -882,7 +981,7 @@
     },
     "register-caregiver-attestation": {
       "apiName": "register-caregiver-attestation",
-      "description": "Register a new caregiver credential binding identity to care tier L4 and program scope.",
+      "description": "Register a new caregiver attestation with credential level and authorization status.",
       "displayName": "Register Caregiver Attestation",
       "operations": [
         {
@@ -891,31 +990,22 @@
         }
       ],
       "parameters": {
-        "activeStatus": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ActiveStatus",
-          "required": false,
-          "typeClasses": []
-        },
         "attestationTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "AttestationTimestamp",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "careTierLevel": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CareTierLevel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "caregiverAttestationId": {
@@ -927,12 +1017,12 @@
           "required": true,
           "typeClasses": []
         },
-        "caregiverDid": {
+        "caregiverName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CaregiverDid",
+          "displayName": "CaregiverName",
           "required": true,
           "typeClasses": []
         },
@@ -942,6 +1032,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "credentialLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CredentialLevel",
           "required": true,
           "typeClasses": []
         },
@@ -1016,13 +1115,40 @@
             }
           }
         },
-        "programScope": {
+        "isAuthorized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsAuthorized",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProgramScope",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "programId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProgramId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1050,117 +1176,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hagukumi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CareProgram": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,21 +1287,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "attestingProgram",
-          "cardinality": "ONE",
-          "displayName": "attestingProgram",
-          "foreignKeyPropertyApiName": "attestationId",
-          "linkTypeRid": "ri.CareSessionAttestation.attests-to-session.CareProgram",
-          "objectTypeApiName": "CareSessionAttestation",
+          "apiName": "enrolledRecipients",
+          "cardinality": "MANY",
+          "displayName": "enrolledRecipients",
+          "linkTypeRid": "ri.CareProgram.program-enrolls-recipient.CareRecipient",
+          "objectTypeApiName": "CareRecipient",
           "status": "ACTIVE"
         },
         {
-          "apiName": "enrollingProgram",
+          "apiName": "assignedCaregivers",
+          "cardinality": "MANY",
+          "displayName": "assignedCaregivers",
+          "linkTypeRid": "ri.CareProgram.program-assigned-to-caregiver.CaregiverAttestation",
+          "objectTypeApiName": "CaregiverAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "enrollingProgram",
-          "foreignKeyPropertyApiName": "recipientId",
-          "linkTypeRid": "ri.CareRecipient.enrolled-in-program.CareProgram",
-          "objectTypeApiName": "CareRecipient",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hagukumi-care-tier-to-repository-anchor.CareProgram",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hagukumi-care-tier-to-canonical-parent.CareProgram",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1191,7 +1325,7 @@
         "aliases": [],
         "apiName": "CareProgram",
         "datasources": [],
-        "description": "Definition of a care program cell (childcare, eldercare, chronic continuity, meal delivery, respite support) with state machine configuration.",
+        "description": "A governed care program instance within the hagukumi actor, covering one of the five care modalities (childcare, eldercare, chronic-continuity, meal-delivery, respite-support).",
         "displayName": "Care Program",
         "icon": {
           "color": "#2D72D2",
@@ -1201,24 +1335,36 @@
         "pluralDisplayName": "",
         "primaryKey": "programId",
         "properties": {
-          "activeStatus": {
+          "activationTimestamp": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "ActiveStatus",
-            "rid": "ri.CareProgram.activeStatus",
+            "displayName": "ActivationTimestamp",
+            "rid": "ri.CareProgram.activationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attestationId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestationId",
-            "rid": "ri.CareProgram.attestationId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CareProgram.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "careModality": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CareModality",
+            "rid": "ri.CareProgram.careModality",
             "status": {
               "type": "active"
             },
@@ -1249,6 +1395,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "enrollmentCapacity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EnrollmentCapacity",
+            "rid": "ri.CareProgram.enrollmentCapacity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1273,24 +1431,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "isActive": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastModified",
-            "rid": "ri.CareProgram.lastModified",
+            "displayName": "IsActive",
+            "rid": "ri.CareProgram.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maturityLevel": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "MaturityLevel",
-            "rid": "ri.CareProgram.maturityLevel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CareProgram.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1321,24 +1479,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recipientId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecipientId",
-            "rid": "ri.CareProgram.recipientId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stateMachinePath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StateMachinePath",
-            "rid": "ri.CareProgram.stateMachinePath",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CareProgram.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1379,7 +1525,7 @@
     "CareRecipient": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1388,29 +1534,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedCaregiver",
+          "apiName": "enrollingPrograms",
           "cardinality": "ONE",
-          "displayName": "assignedCaregiver",
-          "foreignKeyPropertyApiName": "caregiverAttestationId",
-          "linkTypeRid": "ri.CaregiverAttestation.caregiver-assigned-to.CareRecipient",
-          "objectTypeApiName": "CaregiverAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "governingConsent",
-          "cardinality": "ONE",
-          "displayName": "governingConsent",
-          "foreignKeyPropertyApiName": "consentId",
-          "linkTypeRid": "ri.ConsentRecord.governs-consent.CareRecipient",
-          "objectTypeApiName": "ConsentRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "enrolledRecipients",
-          "cardinality": "MANY",
-          "displayName": "enrolledRecipients",
-          "linkTypeRid": "ri.CareRecipient.enrolled-in-program.CareProgram",
+          "displayName": "enrollingPrograms",
+          "foreignKeyPropertyApiName": "programId",
+          "linkTypeRid": "ri.CareProgram.program-enrolls-recipient.CareRecipient",
           "objectTypeApiName": "CareProgram",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "consentRecords",
+          "cardinality": "MANY",
+          "displayName": "consentRecords",
+          "linkTypeRid": "ri.CareRecipient.recipient-has-consent.ConsentRecord",
+          "objectTypeApiName": "ConsentRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1418,7 +1555,7 @@
         "aliases": [],
         "apiName": "CareRecipient",
         "datasources": [],
-        "description": "Registry entry for an individual receiving care services under the hagukumi program, covering ages 2+ for childcare and eldercare.",
+        "description": "An individual enrolled in one or more care programs, subject to consent and privacy invariants.",
         "displayName": "Care Recipient",
         "icon": {
           "color": "#2D72D2",
@@ -1428,48 +1565,24 @@
         "pluralDisplayName": "",
         "primaryKey": "recipientId",
         "properties": {
-          "activeStatus": {
+          "ageBand": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ActiveStatus",
-            "rid": "ri.CareRecipient.activeStatus",
+            "displayName": "AgeBand",
+            "rid": "ri.CareRecipient.ageBand",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "careCategory": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CareCategory",
-            "rid": "ri.CareRecipient.careCategory",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "caregiverAttestationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CaregiverAttestationId",
-            "rid": "ri.CareRecipient.caregiverAttestationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "consentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ConsentId",
-            "rid": "ri.CareRecipient.consentId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CareRecipient.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1494,6 +1607,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CareRecipient.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.CareRecipient.displayName",
             "status": {
               "type": "active"
             },
@@ -1548,12 +1673,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recipientDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecipientDid",
-            "rid": "ri.CareRecipient.recipientDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CareRecipient.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "privacyEnvelopeRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PrivacyEnvelopeRequired",
+            "rid": "ri.CareRecipient.privacyEnvelopeRequired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "programId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProgramId",
+            "rid": "ri.CareRecipient.programId",
             "status": {
               "type": "active"
             },
@@ -1566,6 +1715,18 @@
             },
             "displayName": "RecipientId",
             "rid": "ri.CareRecipient.recipientId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CareRecipient.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1606,7 +1767,7 @@
     "CareSessionAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1615,19 +1776,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "attestedSessions",
-          "cardinality": "MANY",
-          "displayName": "attestedSessions",
-          "linkTypeRid": "ri.CareSessionAttestation.attests-to-session.CareProgram",
-          "objectTypeApiName": "CareProgram",
+          "apiName": "attestingCaregiver",
+          "cardinality": "ONE",
+          "displayName": "attestingCaregiver",
+          "foreignKeyPropertyApiName": "caregiverAttestationId",
+          "linkTypeRid": "ri.CaregiverAttestation.caregiver-delivers-session.CareSessionAttestation",
+          "objectTypeApiName": "CaregiverAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "reviewingRecord",
-          "cardinality": "ONE",
-          "displayName": "reviewingRecord",
-          "foreignKeyPropertyApiName": "reviewId",
-          "linkTypeRid": "ri.SilenCareReview.reviews-session.CareSessionAttestation",
+          "apiName": "reviews",
+          "cardinality": "MANY",
+          "displayName": "reviews",
+          "linkTypeRid": "ri.CareSessionAttestation.session-reviewed-by.SilenCareReview",
           "objectTypeApiName": "SilenCareReview",
           "status": "ACTIVE"
         }
@@ -1636,7 +1797,7 @@
         "aliases": [],
         "apiName": "CareSessionAttestation",
         "datasources": [],
-        "description": "XChaCha20-envelope-encrypted attestation record for a single care session, enforcing plaintext prohibition at schema level per ADR-2605181100.",
+        "description": "An encrypted attestation record for a completed care session, bound by SHA-256 validation digest.",
         "displayName": "Care Session Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1658,12 +1819,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attestingActorDid": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestingActorDid",
-            "rid": "ri.CareSessionAttestation.attestingActorDid",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CareSessionAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "caregiverAttestationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CaregiverAttestationId",
+            "rid": "ri.CareSessionAttestation.caregiverAttestationId",
             "status": {
               "type": "active"
             },
@@ -1682,6 +1855,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "durationMinutes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DurationMinutes",
+            "rid": "ri.CareSessionAttestation.durationMinutes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1694,12 +1879,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "envelopeCipher": {
+          "envelopeEncrypted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "EnvelopeCipher",
-            "rid": "ri.CareSessionAttestation.envelopeCipher",
+            "displayName": "EnvelopeEncrypted",
+            "rid": "ri.CareSessionAttestation.envelopeEncrypted",
             "status": {
               "type": "active"
             },
@@ -1730,24 +1915,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordingProhibited": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RecordingProhibited",
-            "rid": "ri.CareSessionAttestation.recordingProhibited",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CareSessionAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.CareSessionAttestation.reviewId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CareSessionAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1760,18 +1945,6 @@
             },
             "displayName": "SessionTimestamp",
             "rid": "ri.CareSessionAttestation.sessionTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "telepresenceActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "TelepresenceActive",
-            "rid": "ri.CareSessionAttestation.telepresenceActive",
             "status": {
               "type": "active"
             },
@@ -1812,7 +1985,7 @@
     "CaregiverAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1821,11 +1994,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedRecipients",
+          "apiName": "deliveredSessions",
           "cardinality": "MANY",
-          "displayName": "assignedRecipients",
-          "linkTypeRid": "ri.CaregiverAttestation.caregiver-assigned-to.CareRecipient",
-          "objectTypeApiName": "CareRecipient",
+          "displayName": "deliveredSessions",
+          "linkTypeRid": "ri.CaregiverAttestation.caregiver-delivers-session.CareSessionAttestation",
+          "objectTypeApiName": "CareSessionAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "assignedPrograms",
+          "cardinality": "ONE",
+          "displayName": "assignedPrograms",
+          "foreignKeyPropertyApiName": "programId",
+          "linkTypeRid": "ri.CareProgram.program-assigned-to-caregiver.CaregiverAttestation",
+          "objectTypeApiName": "CareProgram",
           "status": "ACTIVE"
         }
       ],
@@ -1833,7 +2015,7 @@
         "aliases": [],
         "apiName": "CaregiverAttestation",
         "datasources": [],
-        "description": "Credential record binding a caregiver identity to a care tier and program scope, excluding medical procedures and legal guardianship.",
+        "description": "A registered attestation by a caregiver confirming competency and authorization for care delivery.",
         "displayName": "Caregiver Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1843,18 +2025,6 @@
         "pluralDisplayName": "",
         "primaryKey": "caregiverAttestationId",
         "properties": {
-          "activeStatus": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ActiveStatus",
-            "rid": "ri.CaregiverAttestation.activeStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "attestationTimestamp": {
             "dataType": {
               "type": "timestamp"
@@ -1867,12 +2037,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "careTierLevel": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CareTierLevel",
-            "rid": "ri.CaregiverAttestation.careTierLevel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CaregiverAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1891,12 +2061,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "caregiverDid": {
+          "caregiverName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CaregiverDid",
-            "rid": "ri.CaregiverAttestation.caregiverDid",
+            "displayName": "CaregiverName",
+            "rid": "ri.CaregiverAttestation.caregiverName",
             "status": {
               "type": "active"
             },
@@ -1909,6 +2079,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CaregiverAttestation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "credentialLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CredentialLevel",
+            "rid": "ri.CaregiverAttestation.credentialLevel",
             "status": {
               "type": "active"
             },
@@ -1951,12 +2133,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "programScope": {
+          "isAuthorized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsAuthorized",
+            "rid": "ri.CaregiverAttestation.isAuthorized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProgramScope",
-            "rid": "ri.CaregiverAttestation.programScope",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CaregiverAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "programId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProgramId",
+            "rid": "ri.CaregiverAttestation.programId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CaregiverAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1997,7 +2215,7 @@
     "ConsentRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2006,10 +2224,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedRecipients",
-          "cardinality": "MANY",
-          "displayName": "governedRecipients",
-          "linkTypeRid": "ri.ConsentRecord.governs-consent.CareRecipient",
+          "apiName": "coveredRecipient",
+          "cardinality": "ONE",
+          "displayName": "coveredRecipient",
+          "foreignKeyPropertyApiName": "recipientId",
+          "linkTypeRid": "ri.CareRecipient.recipient-has-consent.ConsentRecord",
           "objectTypeApiName": "CareRecipient",
           "status": "ACTIVE"
         }
@@ -2018,7 +2237,7 @@
         "aliases": [],
         "apiName": "ConsentRecord",
         "datasources": [],
-        "description": "Privacy consent record governing data access and processing within the care substrate, mandatory for all sensitive observations.",
+        "description": "A governed consent record authorizing care delivery for a recipient under the privacy invariant.",
         "displayName": "Consent Record",
         "icon": {
           "color": "#2D72D2",
@@ -2028,6 +2247,18 @@
         "pluralDisplayName": "",
         "primaryKey": "consentId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConsentRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "consentId": {
             "dataType": {
               "type": "string"
@@ -2040,12 +2271,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "consentTimestamp": {
+          "consentScope": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ConsentTimestamp",
-            "rid": "ri.ConsentRecord.consentTimestamp",
+            "displayName": "ConsentScope",
+            "rid": "ri.ConsentRecord.consentScope",
             "status": {
               "type": "active"
             },
@@ -2076,24 +2307,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "envelopeRequired": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EnvelopeRequired",
-            "rid": "ri.ConsentRecord.envelopeRequired",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.ConsentRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "expiryTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpiryTimestamp",
+            "rid": "ri.ConsentRecord.expiryTimestamp",
             "status": {
               "type": "active"
             },
@@ -2112,36 +2343,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "revokedTimestamp": {
+          "grantedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RevokedTimestamp",
-            "rid": "ri.ConsentRecord.revokedTimestamp",
+            "displayName": "GrantedTimestamp",
+            "rid": "ri.ConsentRecord.grantedTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scopeCategories": {
+          "isRevocable": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "ScopeCategories",
-            "rid": "ri.ConsentRecord.scopeCategories",
+            "displayName": "IsRevocable",
+            "rid": "ri.ConsentRecord.isRevocable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subjectDid": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubjectDid",
-            "rid": "ri.ConsentRecord.subjectDid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConsentRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recipientId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecipientId",
+            "rid": "ri.ConsentRecord.recipientId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConsentRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2182,7 +2437,7 @@
     "SilenCareReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2191,10 +2446,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "reviewedSessions",
-          "cardinality": "MANY",
-          "displayName": "reviewedSessions",
-          "linkTypeRid": "ri.SilenCareReview.reviews-session.CareSessionAttestation",
+          "apiName": "reviewedSession",
+          "cardinality": "ONE",
+          "displayName": "reviewedSession",
+          "foreignKeyPropertyApiName": "attestationId",
+          "linkTypeRid": "ri.CareSessionAttestation.session-reviewed-by.SilenCareReview",
           "objectTypeApiName": "CareSessionAttestation",
           "status": "ACTIVE"
         }
@@ -2203,7 +2459,7 @@
         "aliases": [],
         "apiName": "SilenCareReview",
         "datasources": [],
-        "description": "Quality review record for care sessions conducted under silent observation protocols, ensuring no recording or surveillance occurs.",
+        "description": "A privacy-preserving review record for care sessions, conducted without surveillance or recording.",
         "displayName": "Silent Care Review",
         "icon": {
           "color": "#2D72D2",
@@ -2213,12 +2469,36 @@
         "pluralDisplayName": "",
         "primaryKey": "reviewId",
         "properties": {
-          "complianceFlag": {
+          "attestationId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ComplianceFlag",
-            "rid": "ri.SilenCareReview.complianceFlag",
+            "displayName": "AttestationId",
+            "rid": "ri.SilenCareReview.attestationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenCareReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complianceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ComplianceScore",
+            "rid": "ri.SilenCareReview.complianceScore",
             "status": {
               "type": "active"
             },
@@ -2273,12 +2553,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "qualityScore": {
+          "isCompliant": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "QualityScore",
-            "rid": "ri.SilenCareReview.qualityScore",
+            "displayName": "IsCompliant",
+            "rid": "ri.SilenCareReview.isCompliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "notesDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NotesDigest",
+            "rid": "ri.SilenCareReview.notesDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenCareReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenCareReview.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2297,18 +2613,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewNotes": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReviewNotes",
-            "rid": "ri.SilenCareReview.reviewNotes",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "reviewTimestamp": {
             "dataType": {
               "type": "timestamp"
@@ -2321,12 +2625,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewerDid": {
+          "reviewerName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewerDid",
-            "rid": "ri.SilenCareReview.reviewerDid",
+            "displayName": "ReviewerName",
+            "rid": "ri.SilenCareReview.reviewerName",
             "status": {
               "type": "active"
             },
@@ -2363,6 +2667,132 @@
         "titleProperty": "reviewId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hagukumiCareTierGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hagukumiCareTierGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hagukumi-care-tier-to-repository-anchor.CareProgram",
+          "objectTypeApiName": "CareProgram",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hagukumiCareTierDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hagukumiCareTierDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hagukumi-care-tier-to-canonical-parent.CareProgram",
+          "objectTypeApiName": "CareProgram",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
@@ -2373,44 +2803,40 @@
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

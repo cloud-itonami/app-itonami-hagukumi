@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CareProgram } from './CareProgram.js';
+import type { CaregiverAttestation } from './CaregiverAttestation.js';
 import type { SilenCareReview } from './SilenCareReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,22 +19,23 @@ import type {
 export namespace CareSessionAttestation {
   export type PropertyKeys =
     | 'attestationId'
-    | 'attestingActorDid'
+    | 'canonicalTargetId'
+    | 'caregiverAttestationId'
     | 'createdAt'
+    | 'durationMinutes'
     | 'egressPermitted'
-    | 'envelopeCipher'
+    | 'envelopeEncrypted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'recordingProhibited'
-    | 'reviewId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sessionTimestamp'
-    | 'telepresenceActive'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attestedSessions: CareProgram.ObjectSet;
-    readonly reviewingRecord: $SingleLinkAccessor<SilenCareReview>;
+    readonly attestingCaregiver: $SingleLinkAccessor<CaregiverAttestation>;
+    readonly reviews: SilenCareReview.ObjectSet;
   }
 
   export interface Props {
@@ -47,9 +48,15 @@ export namespace CareSessionAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'AttestingActorDid'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestingActorDid: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CaregiverAttestationId'
+     */
+    readonly caregiverAttestationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +66,21 @@ export namespace CareSessionAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'DurationMinutes'
+     */
+    readonly durationMinutes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EnvelopeCipher'
+     *   display name: 'EnvelopeEncrypted'
      */
-    readonly envelopeCipher: $PropType['string'] | undefined;
+    readonly envelopeEncrypted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +96,21 @@ export namespace CareSessionAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'RecordingProhibited'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordingProhibited: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SessionTimestamp'
      */
     readonly sessionTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TelepresenceActive'
-     */
-    readonly telepresenceActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +153,7 @@ export interface CareSessionAttestation extends $ObjectTypeDefinition {
     strictProps: CareSessionAttestation.StrictProps;
     requiredProps: 'attestationId';
     apiName: 'CareSessionAttestation';
-    description: 'XChaCha20-envelope-encrypted attestation record for a single care session, enforcing plaintext prohibition at schema level per ADR-2605181100.';
+    description: 'An encrypted attestation record for a completed care session, bound by SHA-256 validation digest.';
     displayName: 'Care Session Attestation';
     icon: {
       type: 'blueprint';
@@ -155,14 +162,14 @@ export interface CareSessionAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestedSessions: $ObjectMetadata.Link<CareProgram, true>;
-      reviewingRecord: $ObjectMetadata.Link<SilenCareReview, false>;
+      attestingCaregiver: $ObjectMetadata.Link<CaregiverAttestation, false>;
+      reviews: $ObjectMetadata.Link<SilenCareReview, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'attestationId';
@@ -177,9 +184,15 @@ export interface CareSessionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestingActorDid'
+       *   display name: 'CanonicalTargetId'
        */
-      attestingActorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CaregiverAttestationId'
+       */
+      caregiverAttestationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +202,21 @@ export interface CareSessionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DurationMinutes'
+       */
+      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EnvelopeCipher'
+       *   display name: 'EnvelopeEncrypted'
        */
-      envelopeCipher: $PropertyDef<'string', 'nullable', 'single'>;
+      envelopeEncrypted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +232,21 @@ export interface CareSessionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordingProhibited'
+       *   display name: 'OntologyVerificationState'
        */
-      recordingProhibited: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SessionTimestamp'
        */
       sessionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TelepresenceActive'
-       */
-      telepresenceActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

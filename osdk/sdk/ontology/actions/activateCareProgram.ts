@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateCareProgram {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeStatus: {
-      displayName: 'ActiveStatus';
+    activationTimestamp: {
+      displayName: 'ActivationTimestamp';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    attestationId: {
-      displayName: 'AttestationId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    careModality: {
+      displayName: 'CareModality';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -35,6 +41,12 @@ export namespace activateCareProgram {
       nullable: false;
       type: 'boolean';
     };
+    enrollmentCapacity: {
+      displayName: 'EnrollmentCapacity';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,17 +59,17 @@ export namespace activateCareProgram {
       nullable: false;
       type: 'string';
     };
-    lastModified: {
-      displayName: 'LastModified';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    maturityLevel: {
-      displayName: 'MaturityLevel';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     programId: {
       displayName: 'ProgramId';
@@ -71,16 +83,10 @@ export namespace activateCareProgram {
       nullable: false;
       type: 'string';
     };
-    recipientId: {
-      displayName: 'RecipientId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'string';
-    };
-    stateMachinePath: {
-      displayName: 'StateMachinePath';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,32 +104,34 @@ export namespace activateCareProgram {
   };
 
   /**
-   * Set a care program cell to active status, requiring state machine validation and maturity gate check.
+   * Activate a care program, setting isActive to true and recording the activation timestamp.
    */
   export interface Params {
-    readonly activeStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly activationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly attestationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly careModality: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly enrollmentCapacity?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly maturityLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly programId: ActionParam.PrimitiveType<'string'>;
 
     readonly programName: ActionParam.PrimitiveType<'string'>;
 
-    readonly recipientId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly stateMachinePath: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +141,7 @@ export namespace activateCareProgram {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set a care program cell to active status, requiring state machine validation and maturity gate check.
+     * Activate a care program, setting isActive to true and recording the activation timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateCareProgram.Params,
@@ -148,31 +156,32 @@ export namespace activateCareProgram {
 }
 
 /**
- * Set a care program cell to active status, requiring state machine validation and maturity gate check.
+ * Activate a care program, setting isActive to true and recording the activation timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [activeStatus]
- * @param {ActionParam.PrimitiveType<"string">} [attestationId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} careModality
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"integer">} [enrollmentCapacity]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
- * @param {ActionParam.PrimitiveType<"integer">} maturityLevel
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} programId
  * @param {ActionParam.PrimitiveType<"string">} programName
- * @param {ActionParam.PrimitiveType<"string">} [recipientId]
- * @param {ActionParam.PrimitiveType<"string">} stateMachinePath
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateCareProgram extends ActionDefinition<activateCareProgram.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateCareProgram';
-    description: 'Set a care program cell to active status, requiring state machine validation and maturity gate check.';
+    description: 'Activate a care program, setting isActive to true and recording the activation timestamp.';
     displayName: 'Activate Care Program';
     modifiedEntities: {
       CareProgram: {

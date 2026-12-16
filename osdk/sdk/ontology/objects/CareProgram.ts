@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CareSessionAttestation } from './CareSessionAttestation.js';
 import type { CareRecipient } from './CareRecipient.js';
+import type { CaregiverAttestation } from './CaregiverAttestation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,39 +20,48 @@ import type {
 
 export namespace CareProgram {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'attestationId'
+    | 'activationTimestamp'
+    | 'canonicalTargetId'
+    | 'careModality'
     | 'createdAt'
     | 'egressPermitted'
+    | 'enrollmentCapacity'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastModified'
-    | 'maturityLevel'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'programId'
     | 'programName'
-    | 'recipientId'
-    | 'stateMachinePath'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly attestingProgram: $SingleLinkAccessor<CareSessionAttestation>;
-    readonly enrollingProgram: $SingleLinkAccessor<CareRecipient>;
+    readonly assignedCaregivers: CaregiverAttestation.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly enrolledRecipients: CareRecipient.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'ActivationTimestamp'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly activationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttestationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CareModality'
+     */
+    readonly careModality: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,6 +77,12 @@ export namespace CareProgram {
     /**
      *   property status: active
      *
+     *   display name: 'EnrollmentCapacity'
+     */
+    readonly enrollmentCapacity: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -78,15 +95,15 @@ export namespace CareProgram {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'IsActive'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaturityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maturityLevel: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,15 +119,9 @@ export namespace CareProgram {
     /**
      *   property status: active
      *
-     *   display name: 'RecipientId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recipientId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StateMachinePath'
-     */
-    readonly stateMachinePath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,7 +164,7 @@ export interface CareProgram extends $ObjectTypeDefinition {
     strictProps: CareProgram.StrictProps;
     requiredProps: 'programId';
     apiName: 'CareProgram';
-    description: 'Definition of a care program cell (childcare, eldercare, chronic continuity, meal delivery, respite support) with state machine configuration.';
+    description: 'A governed care program instance within the hagukumi actor, covering one of the five care modalities (childcare, eldercare, chronic-continuity, meal-delivery, respite-support).';
     displayName: 'Care Program';
     icon: {
       type: 'blueprint';
@@ -162,14 +173,16 @@ export interface CareProgram extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      attestingProgram: $ObjectMetadata.Link<CareSessionAttestation, false>;
-      enrollingProgram: $ObjectMetadata.Link<CareRecipient, false>;
+      assignedCaregivers: $ObjectMetadata.Link<CaregiverAttestation, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      enrolledRecipients: $ObjectMetadata.Link<CareRecipient, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'programId';
@@ -178,15 +191,21 @@ export interface CareProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'ActivationTimestamp'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      activationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttestationId'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CareModality'
+       */
+      careModality: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +221,12 @@ export interface CareProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EnrollmentCapacity'
+       */
+      enrollmentCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -214,15 +239,15 @@ export interface CareProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'IsActive'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaturityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      maturityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -238,15 +263,9 @@ export interface CareProgram extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecipientId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recipientId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StateMachinePath'
-       */
-      stateMachinePath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

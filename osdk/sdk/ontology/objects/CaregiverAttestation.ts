@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CareRecipient } from './CareRecipient.js';
+import type { CareSessionAttestation } from './CareSessionAttestation.js';
+import type { CareProgram } from './CareProgram.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +18,28 @@ import type {
 
 export namespace CaregiverAttestation {
   export type PropertyKeys =
-    | 'activeStatus'
     | 'attestationTimestamp'
+    | 'canonicalTargetId'
     | 'caregiverAttestationId'
-    | 'caregiverDid'
-    | 'careTierLevel'
+    | 'caregiverName'
     | 'createdAt'
+    | 'credentialLevel'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'programScope'
+    | 'isAuthorized'
+    | 'ontologyVerificationState'
+    | 'programId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedRecipients: CareRecipient.ObjectSet;
+    readonly assignedPrograms: $SingleLinkAccessor<CareProgram>;
+    readonly deliveredSessions: CareSessionAttestation.ObjectSet;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActiveStatus'
-     */
-    readonly activeStatus: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -50,27 +49,33 @@ export namespace CaregiverAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CaregiverAttestationId'
      */
     readonly caregiverAttestationId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'CaregiverDid'
+     *   display name: 'CaregiverName'
      */
-    readonly caregiverDid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CareTierLevel'
-     */
-    readonly careTierLevel: $PropType['integer'] | undefined;
+    readonly caregiverName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CredentialLevel'
+     */
+    readonly credentialLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +97,27 @@ export namespace CaregiverAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'ProgramScope'
+     *   display name: 'IsAuthorized'
      */
-    readonly programScope: $PropType['string'] | undefined;
+    readonly isAuthorized: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProgramId'
+     */
+    readonly programId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface CaregiverAttestation extends $ObjectTypeDefinition {
     strictProps: CaregiverAttestation.StrictProps;
     requiredProps: 'caregiverAttestationId';
     apiName: 'CaregiverAttestation';
-    description: 'Credential record binding a caregiver identity to a care tier and program scope, excluding medical procedures and legal guardianship.';
+    description: 'A registered attestation by a caregiver confirming competency and authorization for care delivery.';
     displayName: 'Caregiver Attestation';
     icon: {
       type: 'blueprint';
@@ -146,24 +169,19 @@ export interface CaregiverAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRecipients: $ObjectMetadata.Link<CareRecipient, true>;
+      assignedPrograms: $ObjectMetadata.Link<CareProgram, false>;
+      deliveredSessions: $ObjectMetadata.Link<CareSessionAttestation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'caregiverAttestationId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActiveStatus'
-       */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,27 +191,33 @@ export interface CaregiverAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CaregiverAttestationId'
        */
       caregiverAttestationId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CaregiverDid'
+       *   display name: 'CaregiverName'
        */
-      caregiverDid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CareTierLevel'
-       */
-      careTierLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      caregiverName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CredentialLevel'
+       */
+      credentialLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +239,27 @@ export interface CaregiverAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProgramScope'
+       *   display name: 'IsAuthorized'
        */
-      programScope: $PropertyDef<'string', 'nullable', 'single'>;
+      isAuthorized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProgramId'
+       */
+      programId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

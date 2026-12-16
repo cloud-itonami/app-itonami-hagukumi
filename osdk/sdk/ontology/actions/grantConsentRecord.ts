@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace grantConsentRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     consentId: {
       displayName: 'ConsentId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    consentTimestamp: {
-      displayName: 'ConsentTimestamp';
+    consentScope: {
+      displayName: 'ConsentScope';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,17 +41,17 @@ export namespace grantConsentRecord {
       nullable: false;
       type: 'boolean';
     };
-    envelopeRequired: {
-      displayName: 'EnvelopeRequired';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    expiryTimestamp: {
+      displayName: 'ExpiryTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,22 +59,34 @@ export namespace grantConsentRecord {
       nullable: false;
       type: 'string';
     };
-    revokedTimestamp: {
-      displayName: 'RevokedTimestamp';
+    grantedTimestamp: {
+      displayName: 'GrantedTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    scopeCategories: {
-      displayName: 'ScopeCategories';
+    isRevocable: {
+      displayName: 'IsRevocable';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    subjectDid: {
-      displayName: 'SubjectDid';
+    recipientId: {
+      displayName: 'RecipientId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +104,34 @@ export namespace grantConsentRecord {
   };
 
   /**
-   * Create a new privacy consent record for a care recipient, mandating envelope encryption for sensitive observation scopes.
+   * Create and grant a consent record for a care recipient, enforcing scope and expiry parameters.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly consentId: ActionParam.PrimitiveType<'string'>;
 
-    readonly consentTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly consentScope: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly envelopeRequired?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly expiryTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly revokedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly grantedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly scopeCategories?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isRevocable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly subjectDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recipientId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace grantConsentRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new privacy consent record for a care recipient, mandating envelope encryption for sensitive observation scopes.
+     * Create and grant a consent record for a care recipient, enforcing scope and expiry parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: grantConsentRecord.Params,
@@ -132,29 +156,32 @@ export namespace grantConsentRecord {
 }
 
 /**
- * Create a new privacy consent record for a care recipient, mandating envelope encryption for sensitive observation scopes.
+ * Create and grant a consent record for a care recipient, enforcing scope and expiry parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} consentId
- * @param {ActionParam.PrimitiveType<"timestamp">} consentTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} consentScope
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} [envelopeRequired]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} expiryTimestamp
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} revokedTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [scopeCategories]
- * @param {ActionParam.PrimitiveType<"string">} subjectDid
+ * @param {ActionParam.PrimitiveType<"timestamp">} grantedTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRevocable]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [recipientId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface grantConsentRecord extends ActionDefinition<grantConsentRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'grantConsentRecord';
-    description: 'Create a new privacy consent record for a care recipient, mandating envelope encryption for sensitive observation scopes.';
+    description: 'Create and grant a consent record for a care recipient, enforcing scope and expiry parameters.';
     displayName: 'Grant Consent Record';
     modifiedEntities: {
       ConsentRecord: {

@@ -11,26 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enrollCareRecipient {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeStatus: {
-      displayName: 'ActiveStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    careCategory: {
-      displayName: 'CareCategory';
+    ageBand: {
+      displayName: 'AgeBand';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    caregiverAttestationId: {
-      displayName: 'CaregiverAttestationId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    consentId: {
-      displayName: 'ConsentId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -46,6 +34,12 @@ export namespace enrollCareRecipient {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    displayName: {
+      displayName: 'DisplayName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -71,16 +65,34 @@ export namespace enrollCareRecipient {
       nullable: false;
       type: 'string';
     };
-    recipientDid: {
-      displayName: 'RecipientDid';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    privacyEnvelopeRequired: {
+      displayName: 'PrivacyEnvelopeRequired';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    programId: {
+      displayName: 'ProgramId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     recipientId: {
       displayName: 'RecipientId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,20 +110,18 @@ export namespace enrollCareRecipient {
   };
 
   /**
-   * Enroll a new individual into a care program, validating consent record existence and age eligibility (2+).
+   * Enroll a new individual into the care system, validating age band and initiating consent collection.
    */
   export interface Params {
-    readonly activeStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ageBand: ActionParam.PrimitiveType<'string'>;
 
-    readonly careCategory: ActionParam.PrimitiveType<'string'>;
-
-    readonly caregiverAttestationId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly consentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly consentOnFile?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly displayName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -121,9 +131,15 @@ export namespace enrollCareRecipient {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly recipientDid: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly privacyEnvelopeRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly programId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly recipientId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +149,7 @@ export namespace enrollCareRecipient {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enroll a new individual into a care program, validating consent record existence and age eligibility (2+).
+     * Enroll a new individual into the care system, validating age band and initiating consent collection.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enrollCareRecipient.Params,
@@ -148,31 +164,33 @@ export namespace enrollCareRecipient {
 }
 
 /**
- * Enroll a new individual into a care program, validating consent record existence and age eligibility (2+).
+ * Enroll a new individual into the care system, validating age band and initiating consent collection.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [activeStatus]
- * @param {ActionParam.PrimitiveType<"string">} careCategory
- * @param {ActionParam.PrimitiveType<"string">} [caregiverAttestationId]
- * @param {ActionParam.PrimitiveType<"string">} [consentId]
+ * @param {ActionParam.PrimitiveType<"string">} ageBand
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"boolean">} [consentOnFile]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} enrollmentTimestamp
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} recipientDid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [privacyEnvelopeRequired]
+ * @param {ActionParam.PrimitiveType<"string">} [programId]
  * @param {ActionParam.PrimitiveType<"string">} recipientId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enrollCareRecipient extends ActionDefinition<enrollCareRecipient.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enrollCareRecipient';
-    description: 'Enroll a new individual into a care program, validating consent record existence and age eligibility (2+).';
+    description: 'Enroll a new individual into the care system, validating age band and initiating consent collection.';
     displayName: 'Enroll Care Recipient';
     modifiedEntities: {
       CareRecipient: {
