@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerCaregiverAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeStatus: {
-      displayName: 'ActiveStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     attestationTimestamp: {
       displayName: 'AttestationTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     caregiverAttestationId: {
       displayName: 'CaregiverAttestationId';
@@ -29,23 +29,23 @@ export namespace registerCaregiverAttestation {
       nullable: false;
       type: 'string';
     };
-    caregiverDid: {
-      displayName: 'CaregiverDid';
+    caregiverName: {
+      displayName: 'CaregiverName';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    careTierLevel: {
-      displayName: 'CareTierLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    credentialLevel: {
+      displayName: 'CredentialLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,10 +65,28 @@ export namespace registerCaregiverAttestation {
       nullable: false;
       type: 'string';
     };
-    programScope: {
-      displayName: 'ProgramScope';
+    isAuthorized: {
+      displayName: 'IsAuthorized';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    programId: {
+      displayName: 'ProgramId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,20 +104,20 @@ export namespace registerCaregiverAttestation {
   };
 
   /**
-   * Register a new caregiver credential binding identity to care tier L4 and program scope.
+   * Register a new caregiver attestation with credential level and authorization status.
    */
   export interface Params {
-    readonly activeStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly attestationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly attestationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly caregiverAttestationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly caregiverDid: ActionParam.PrimitiveType<'string'>;
-
-    readonly careTierLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly caregiverName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly credentialLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,7 +125,13 @@ export namespace registerCaregiverAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly programScope: ActionParam.PrimitiveType<'string'>;
+    readonly isAuthorized?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly programId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerCaregiverAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new caregiver credential binding identity to care tier L4 and program scope.
+     * Register a new caregiver attestation with credential level and authorization status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerCaregiverAttestation.Params,
@@ -132,29 +156,32 @@ export namespace registerCaregiverAttestation {
 }
 
 /**
- * Register a new caregiver credential binding identity to care tier L4 and program scope.
+ * Register a new caregiver attestation with credential level and authorization status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [activeStatus]
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestationTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} caregiverAttestationId
- * @param {ActionParam.PrimitiveType<"string">} caregiverDid
- * @param {ActionParam.PrimitiveType<"integer">} careTierLevel
+ * @param {ActionParam.PrimitiveType<"string">} caregiverName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} credentialLevel
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} programScope
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAuthorized]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [programId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerCaregiverAttestation extends ActionDefinition<registerCaregiverAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerCaregiverAttestation';
-    description: 'Register a new caregiver credential binding identity to care tier L4 and program scope.';
+    description: 'Register a new caregiver attestation with credential level and authorization status.';
     displayName: 'Register Caregiver Attestation';
     modifiedEntities: {
       CaregiverAttestation: {

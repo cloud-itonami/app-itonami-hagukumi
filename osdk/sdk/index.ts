@@ -17,6 +17,8 @@ export {
   CareRecipient,
   CareSessionAttestation,
   ConsentRecord,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SilenCareReview,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

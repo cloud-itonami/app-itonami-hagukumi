@@ -17,30 +17,46 @@ import type {
 
 export namespace SilenCareReview {
   export type PropertyKeys =
-    | 'complianceFlag'
+    | 'attestationId'
+    | 'canonicalTargetId'
+    | 'complianceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'qualityScore'
-    | 'reviewerDid'
+    | 'isCompliant'
+    | 'notesDigest'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewerName'
     | 'reviewId'
-    | 'reviewNotes'
     | 'reviewTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reviewedSessions: CareSessionAttestation.ObjectSet;
+    readonly reviewedSession: $SingleLinkAccessor<CareSessionAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceFlag'
+     *   display name: 'AttestationId'
      */
-    readonly complianceFlag: $PropType['boolean'] | undefined;
+    readonly attestationId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplianceScore'
+     */
+    readonly complianceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +84,39 @@ export namespace SilenCareReview {
     /**
      *   property status: active
      *
-     *   display name: 'QualityScore'
+     *   display name: 'IsCompliant'
      */
-    readonly qualityScore: $PropType['double'] | undefined;
+    readonly isCompliant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerDid'
+     *   display name: 'NotesDigest'
      */
-    readonly reviewerDid: $PropType['string'] | undefined;
+    readonly notesDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerName'
+     */
+    readonly reviewerName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReviewId'
      */
     readonly reviewId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReviewNotes'
-     */
-    readonly reviewNotes: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface SilenCareReview extends $ObjectTypeDefinition {
     strictProps: SilenCareReview.StrictProps;
     requiredProps: 'reviewId';
     apiName: 'SilenCareReview';
-    description: 'Quality review record for care sessions conducted under silent observation protocols, ensuring no recording or surveillance occurs.';
+    description: 'A privacy-preserving review record for care sessions, conducted without surveillance or recording.';
     displayName: 'Silent Care Review';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface SilenCareReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewedSessions: $ObjectMetadata.Link<CareSessionAttestation, true>;
+      reviewedSession: $ObjectMetadata.Link<CareSessionAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'reviewId';
@@ -161,9 +189,21 @@ export interface SilenCareReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceFlag'
+       *   display name: 'AttestationId'
        */
-      complianceFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
+      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplianceScore'
+       */
+      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +231,39 @@ export interface SilenCareReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QualityScore'
+       *   display name: 'IsCompliant'
        */
-      qualityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerDid'
+       *   display name: 'NotesDigest'
        */
-      reviewerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      notesDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerName'
+       */
+      reviewerName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReviewId'
        */
       reviewId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReviewNotes'
-       */
-      reviewNotes: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

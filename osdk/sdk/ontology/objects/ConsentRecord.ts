@@ -17,24 +17,33 @@ import type {
 
 export namespace ConsentRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'consentId'
-    | 'consentTimestamp'
+    | 'consentScope'
     | 'createdAt'
     | 'egressPermitted'
-    | 'envelopeRequired'
     | 'executionMode'
+    | 'expiryTimestamp'
     | 'governanceStatus'
-    | 'revokedTimestamp'
-    | 'scopeCategories'
-    | 'subjectDid'
+    | 'grantedTimestamp'
+    | 'isRevocable'
+    | 'ontologyVerificationState'
+    | 'recipientId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governedRecipients: CareRecipient.ObjectSet;
+    readonly coveredRecipient: $SingleLinkAccessor<CareRecipient>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +53,9 @@ export namespace ConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentTimestamp'
+     *   display name: 'ConsentScope'
      */
-    readonly consentTimestamp: $PropType['timestamp'] | undefined;
+    readonly consentScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,15 +71,15 @@ export namespace ConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EnvelopeRequired'
-     */
-    readonly envelopeRequired: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExpiryTimestamp'
+     */
+    readonly expiryTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +89,33 @@ export namespace ConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RevokedTimestamp'
+     *   display name: 'GrantedTimestamp'
      */
-    readonly revokedTimestamp: $PropType['timestamp'] | undefined;
+    readonly grantedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeCategories'
+     *   display name: 'IsRevocable'
      */
-    readonly scopeCategories: $PropType['string'] | undefined;
+    readonly isRevocable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubjectDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly subjectDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecipientId'
+     */
+    readonly recipientId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
     strictProps: ConsentRecord.StrictProps;
     requiredProps: 'consentId';
     apiName: 'ConsentRecord';
-    description: 'Privacy consent record governing data access and processing within the care substrate, mandatory for all sensitive observations.';
+    description: 'A governed consent record authorizing care delivery for a recipient under the privacy invariant.';
     displayName: 'Consent Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedRecipients: $ObjectMetadata.Link<CareRecipient, true>;
+      coveredRecipient: $ObjectMetadata.Link<CareRecipient, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'consentId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +194,9 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentTimestamp'
+       *   display name: 'ConsentScope'
        */
-      consentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,15 +212,15 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnvelopeRequired'
-       */
-      envelopeRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExpiryTimestamp'
+       */
+      expiryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RevokedTimestamp'
+       *   display name: 'GrantedTimestamp'
        */
-      revokedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      grantedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeCategories'
+       *   display name: 'IsRevocable'
        */
-      scopeCategories: $PropertyDef<'string', 'nullable', 'single'>;
+      isRevocable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubjectDid'
+       *   display name: 'OntologyVerificationState'
        */
-      subjectDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecipientId'
+       */
+      recipientId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

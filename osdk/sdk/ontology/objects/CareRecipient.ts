@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CaregiverAttestation } from './CaregiverAttestation.js';
-import type { ConsentRecord } from './ConsentRecord.js';
 import type { CareProgram } from './CareProgram.js';
+import type { ConsentRecord } from './ConsentRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,52 +18,41 @@ import type {
 
 export namespace CareRecipient {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'careCategory'
-    | 'caregiverAttestationId'
-    | 'consentId'
+    | 'ageBand'
+    | 'canonicalTargetId'
     | 'consentOnFile'
     | 'createdAt'
+    | 'displayName'
     | 'egressPermitted'
     | 'enrollmentTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'recipientDid'
+    | 'ontologyVerificationState'
+    | 'privacyEnvelopeRequired'
+    | 'programId'
     | 'recipientId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedCaregiver: $SingleLinkAccessor<CaregiverAttestation>;
-    readonly enrolledRecipients: CareProgram.ObjectSet;
-    readonly governingConsent: $SingleLinkAccessor<ConsentRecord>;
+    readonly consentRecords: ConsentRecord.ObjectSet;
+    readonly enrollingPrograms: $SingleLinkAccessor<CareProgram>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'AgeBand'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly ageBand: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CareCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly careCategory: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CaregiverAttestationId'
-     */
-    readonly caregiverAttestationId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentId'
-     */
-    readonly consentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,6 +65,12 @@ export namespace CareRecipient {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,15 +98,33 @@ export namespace CareRecipient {
     /**
      *   property status: active
      *
-     *   display name: 'RecipientDid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recipientDid: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PrivacyEnvelopeRequired'
+     */
+    readonly privacyEnvelopeRequired: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProgramId'
+     */
+    readonly programId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RecipientId'
      */
     readonly recipientId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -155,7 +167,7 @@ export interface CareRecipient extends $ObjectTypeDefinition {
     strictProps: CareRecipient.StrictProps;
     requiredProps: 'recipientId';
     apiName: 'CareRecipient';
-    description: 'Registry entry for an individual receiving care services under the hagukumi program, covering ages 2+ for childcare and eldercare.';
+    description: 'An individual enrolled in one or more care programs, subject to consent and privacy invariants.';
     displayName: 'Care Recipient';
     icon: {
       type: 'blueprint';
@@ -164,15 +176,14 @@ export interface CareRecipient extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCaregiver: $ObjectMetadata.Link<CaregiverAttestation, false>;
-      enrolledRecipients: $ObjectMetadata.Link<CareProgram, true>;
-      governingConsent: $ObjectMetadata.Link<ConsentRecord, false>;
+      consentRecords: $ObjectMetadata.Link<ConsentRecord, true>;
+      enrollingPrograms: $ObjectMetadata.Link<CareProgram, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'recipientId';
@@ -181,27 +192,15 @@ export interface CareRecipient extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'AgeBand'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ageBand: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CareCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      careCategory: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CaregiverAttestationId'
-       */
-      caregiverAttestationId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentId'
-       */
-      consentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,6 +213,12 @@ export interface CareRecipient extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -241,15 +246,33 @@ export interface CareRecipient extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecipientDid'
+       *   display name: 'OntologyVerificationState'
        */
-      recipientDid: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PrivacyEnvelopeRequired'
+       */
+      privacyEnvelopeRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProgramId'
+       */
+      programId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RecipientId'
        */
       recipientId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
